@@ -16,7 +16,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 class DigitalAsceticSharedEntityExtension extends Extension implements PrependExtensionInterface
 {
 
-    public function load(array $configs, ContainerBuilder $container)
+    public function load(array $configs, ContainerBuilder $container): void
     {
 
         $config = $this->processConfiguration(new Configuration(), $configs);
@@ -48,7 +48,8 @@ class DigitalAsceticSharedEntityExtension extends Extension implements PrependEx
             $sharedEntityDctr->addArgument(new Reference('event_dispatcher'));
             $sharedEntityDctr->addArgument($config['index_source']);
             $sharedEntityDctr->setPublic(false);
-            $sharedEntityDctr->addTag('doctrine.event_subscriber');
+            $sharedEntityDctr->addTag('doctrine.event_listener', ['event' => 'postPersist']);
+            $sharedEntityDctr->addTag('doctrine.event_listener', ['event' => 'loadClassMetadata']);
             $container->setDefinition('digital_ascetic.shared_entity.sharedentity_doctrine', $sharedEntityDctr);
 
             $deNormServ = new Definition(SharedEntityDenormalizer::class);
@@ -66,7 +67,7 @@ class DigitalAsceticSharedEntityExtension extends Extension implements PrependEx
      *
      * @param ContainerBuilder $container
      */
-    public function prepend(ContainerBuilder $container)
+    public function prepend(ContainerBuilder $container): void
     {
 
         $bundles = $container->getParameter('kernel.bundles');

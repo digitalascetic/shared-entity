@@ -4,17 +4,15 @@ namespace DigitalAscetic\SharedEntityBundle\EventListener;
 
 use DigitalAscetic\SharedEntityBundle\Entity\BaseSharedEntity;
 use DigitalAscetic\SharedEntityBundle\Entity\SharedEntity;
-use Doctrine\Common\EventSubscriber;
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Doctrine\ORM\Event\PostPersistEventArgs;
-use Doctrine\ORM\Events;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 /**
  * Class SharedEntityDoctrineSubscriber
  * @package DigitalAscetic\SharedEntityBundle\EventListener
  */
-class SharedEntityDoctrineSubscriber implements EventSubscriber
+class SharedEntityDoctrineSubscriber
 {
 
     /** @var  EventDispatcherInterface */
@@ -32,17 +30,6 @@ class SharedEntityDoctrineSubscriber implements EventSubscriber
     {
         $this->dispatcher = $dispatcher;
         $this->addIndexForSource = $addIndexForSource;
-    }
-
-    /**
-     * {@inheritdoc}
-     */
-    public function getSubscribedEvents()
-    {
-        return array(
-            Events::postPersist,
-            Events::loadClassMetadata,
-        );
     }
 
     /**

@@ -31,7 +31,7 @@ class SharedEntityDenormalizer implements DenormalizerInterface
 
     }
 
-    public function denormalize(mixed $data, string $type, string $format = null, array $context = [])
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
         $context = array_merge(
             [
@@ -186,12 +186,17 @@ class SharedEntityDenormalizer implements DenormalizerInterface
         return false;
     }
 
-    public function supportsDenormalization(mixed $data, string $type, string $format = null)
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         if (str_ends_with($type, '[]')) {
             return false;
         }
 
         return in_array(SharedEntity::class, class_implements($type));
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [SharedEntity::class => false];
     }
 }

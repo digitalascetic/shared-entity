@@ -3,7 +3,7 @@
 namespace DigitalAscetic\SharedEntityBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 /**
  * Class BaseSharedEntity
@@ -40,7 +40,7 @@ abstract class BaseSharedEntity implements SharedEntity
      * BaseSharedEntity constructor.
      * @param Source|null $entitySource
      */
-    public function __construct(Source $entitySource = null)
+    public function __construct(?Source $entitySource = null)
     {
         $this->source = $entitySource;
     }
