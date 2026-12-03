@@ -9,6 +9,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
  * Class BaseSharedEntity
  * @package DigitalAscetic\SharedEntityBundle\Entity
  */
+#[ORM\MappedSuperclass]
 abstract class BaseSharedEntity implements SharedEntity
 {
 

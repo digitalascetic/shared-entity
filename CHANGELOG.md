@@ -1,5 +1,9 @@
 # CHANGELOG
 
+7.1.0
+-----
+* `BaseSharedEntity` is a mapped superclass: Doctrine ORM 3 requires every mapped field to be declared by a mapped class.
+
 7.0.0
 -----
 * Requires Symfony ^7.4 and PHP ^8.2.
