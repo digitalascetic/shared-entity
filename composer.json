@@ -1,6 +1,6 @@
 {
   "name": "digitalascetic/shared-entity",
-  "version": "7.1.0",
+  "version": "7.2.0",
   "license": "MIT",
   "type": "symfony-bundle",
   "description": "Digital Ascetic Shared Entity Bundle",
@@ -26,9 +26,12 @@
       "DigitalAscetic\\SharedEntityBundle\\Test\\": "tests/"
     }
   },
+  "conflict": {
+    "doctrine/doctrine-bundle": "<3.0",
+    "doctrine/orm": "<3.4"
+  },
   "require": {
-    "php": "^8.2",
-    "doctrine/common": "^3.5",
+    "php": "^8.4",
     "symfony/framework-bundle": "^7.4",
     "symfony/orm-pack": "*"
   },

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+7.2.0
+-----
+* Requires PHP ^8.4 and conflicts with `doctrine/orm` <3.4 and `doctrine/doctrine-bundle` <3.0: entities are native lazy objects, there are no proxy classes any more. Doctrine ORM 2 is no longer supported.
+* Removed every use of `Doctrine\Common\Util\ClassUtils` in favour of `::class`; `doctrine/common` is no longer needed and has been dropped from `require`.
+
 7.1.0
 -----
 * `BaseSharedEntity` is a mapped superclass: Doctrine ORM 3 requires every mapped field to be declared by a mapped class.
